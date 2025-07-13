@@ -371,39 +371,6 @@ ask_ai(
 4. **Be explicit in prompts** about what you want the AI to focus on from previous responses
 5. **Organize files in project folders** to manage context chains effectively
 
-### Creating a Conversation History Helper
-
-You can create a simple helper function to manage context chains:
-
-```r
-# Helper function to manage conversation context
-create_context_chain <- function(base_name, step_number) {
-  # Generate filename for current step
-  current_file <- paste0(base_name, "_step", step_number, ".Rmd")
-  
-  # Get all previous files in the chain
-  if (step_number > 1) {
-    previous_files <- paste0(base_name, "_step", 1:(step_number-1), ".Rmd")
-    existing_files <- previous_files[file.exists(previous_files)]
-    return(list(filename = current_file, context_files = existing_files))
-  } else {
-    return(list(filename = current_file, context_files = NULL))
-  }
-}
-
-# Usage example
-chain_info <- create_context_chain("data_analysis", 3)
-
-ask_ai(
-  prompt = "Refine the analysis based on previous steps",
-  model = "google/gemini-2.0-pro",
-  context_files = chain_info$context_files,
-  save_to_file = TRUE,
-  filename = chain_info$filename
-)
-```
-
-This approach effectively creates a "conversation memory" by maintaining context across multiple AI interactions, making CodeSparkR much more powerful for complex, iterative development tasks.
 
 ## Conclusion
 
